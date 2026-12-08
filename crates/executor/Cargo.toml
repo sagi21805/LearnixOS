@@ -5,6 +5,7 @@ edition.workspace = true
 
 [dependencies]
 x86.workspace = true
+sync.workspace = true
 thiserror.workspace = true
 
 [lints]

@@ -7,6 +7,7 @@
 
 #![no_std]
 #![feature(allocator_ext)]
+#![feature(async_iterator)]
 
 extern crate alloc;
 
@@ -17,6 +18,7 @@ use thiserror::Error;
 
 use crate::{free::FreeSlots, ready::READY, slot::Slot};
 
+pub mod channel;
 mod free;
 mod ready;
 mod slot;
