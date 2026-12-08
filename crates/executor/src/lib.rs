@@ -21,6 +21,9 @@ mod free;
 mod ready;
 mod slot;
 mod waker;
+mod waker_slot;
+
+pub use waker_slot::WakerSlot;
 
 /// The most tasks the executor runs at once.
 pub const MAX_TASKS: usize = 512;

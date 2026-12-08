@@ -12,10 +12,11 @@ use x86::{
     structures::interrupt_descriptor_table::InterruptStackFrame,
 };
 
-use crate::{ps2_keyboard::Keyboard, waker_slot::WakerSlot};
+use executor::WakerSlot;
+
+use crate::ps2_keyboard::Keyboard;
 
 pub mod ps2_keyboard;
-pub mod waker_slot;
 
 /// The PS/2 keyboard, which [`keyboard_handler`] feeds once it is set.
 pub static KEYBOARD: Once<InterruptSafeMutex<Keyboard>> = Once::uninit();
