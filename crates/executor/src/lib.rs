@@ -19,12 +19,14 @@ use thiserror::Error;
 use crate::{free::FreeSlots, ready::READY, slot::Slot};
 
 pub mod channel;
+mod for_each;
 mod free;
 mod ready;
 mod slot;
 mod waker;
 mod waker_slot;
 
+pub use for_each::{ForEach, Handle};
 pub use waker_slot::WakerSlot;
 
 /// The most tasks the executor runs at once.
