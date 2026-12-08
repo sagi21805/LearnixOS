@@ -2,7 +2,6 @@
 #![no_main]
 #![feature(abi_x86_interrupt)]
 #![feature(allocator_ext)]
-#![feature(type_alias_impl_trait)]
 extern crate alloc;
 
 use alloc::boxed::Box;
@@ -13,7 +12,7 @@ use x86::instructions::cpuid;
 
 use crate::{
     memory::MMAP,
-    task::{KernelExecutor, Task, console_task},
+    task::{KernelExecutor, Task},
 };
 
 mod console;
@@ -41,7 +40,7 @@ pub unsafe extern "C" fn _start() -> ! {
     // SAFETY: the second stage's GDT is still loaded.
     unsafe { idt::init() };
 
-    console::init_keyboard();
+    let console = console::init();
 
     SCREEN
         .lock()
@@ -71,7 +70,7 @@ pub unsafe extern "C" fn _start() -> ! {
 
     let mut executor = KernelExecutor::new();
     executor
-        .spawn(Task::Console(console_task()))
+        .spawn(Task::Console(console))
         .expect("the executor starts empty");
     executor.run()
 }

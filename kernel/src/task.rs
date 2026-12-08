@@ -30,15 +30,8 @@ const _: () = assert!(
 
 /// Every task the kernel runs, each in a box from its own slab cache.
 pub enum Task {
-    Console(ConsoleTask),
+    Console(console::ConsoleTask),
 }
-
-/// The future of [`console::run`].
-pub type ConsoleTask = impl Future<Output = ()>;
-
-/// The console loop, ready to spawn as [`Task::Console`].
-#[define_opaque(ConsoleTask)]
-pub fn console_task() -> ConsoleTask { console::run() }
 
 // `#[typestate_groups::state]` takes only structs.
 impl typestate_groups::State for Task {}
