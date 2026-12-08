@@ -10,12 +10,16 @@ use libk::{okprintln, println};
 use vga_display::{SCREEN, Scrollback};
 use x86::instructions::cpuid;
 
-use crate::memory::MMAP;
+use crate::{
+    memory::MMAP,
+    task::{KernelExecutor, Task},
+};
 
 mod console;
 mod idt;
 mod memory;
 mod panic;
+mod task;
 mod timer;
 
 /// The kernel's entry point.
@@ -36,7 +40,7 @@ pub unsafe extern "C" fn _start() -> ! {
     // SAFETY: the second stage's GDT is still loaded.
     unsafe { idt::init() };
 
-    console::init_keyboard();
+    let console = console::init();
 
     SCREEN
         .lock()
@@ -64,7 +68,11 @@ pub unsafe extern "C" fn _start() -> ! {
         );
     }
 
-    console::run()
+    let mut executor = KernelExecutor::new();
+    executor
+        .spawn(Task::Console(console))
+        .expect("the executor starts empty");
+    executor.run()
 }
 
 // The AHCI bring-up experiment, which ran after the hardware report and
